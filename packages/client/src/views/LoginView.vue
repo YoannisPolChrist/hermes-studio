@@ -16,7 +16,7 @@ const showLockResetHint = ref(false);
 
 // If already has a key, try to go to main page
 if (hasApiKey()) {
-  router.replace("/hermes/chat");
+  router.replace("/hermes/dashboard");
 }
 
 onMounted(async () => {
@@ -44,7 +44,7 @@ async function handlePasswordLogin() {
   try {
     const sessionToken = await loginWithPassword(username.value.trim(), password.value);
     setApiKey(sessionToken);
-    router.replace("/hermes/chat");
+    router.replace("/hermes/dashboard");
   } catch (err: any) {
     if (err.status === 429 || err.status === 503) {
       errorMsg.value = t("login.tooManyAttempts");
@@ -60,13 +60,15 @@ async function handlePasswordLogin() {
 
 <template>
   <div class="login-view">
-    <div class="login-card">
+    <div class="login-card glow-box">
       <div class="login-logo">
-        <img src="/logo.png" alt="Hermes" width="80" height="80" />
+        <img src="/logo_greek.png" alt="Hermes" class="logo-img" width="90" height="90" />
       </div>
-      <h1 class="login-title">{{ t("login.title") }}</h1>
+      <h1 class="login-title glow-text">{{ t("login.title") }}</h1>
       <p class="login-desc">{{ t("login.description") }}</p>
       <p class="login-default-hint">{{ t("login.defaultCredentialsHint") }}</p>
+
+      <div class="greek-meander-line" style="margin: 16px 0; opacity: 0.35;"></div>
 
       <form class="login-form" @submit.prevent="handleLogin">
         <input
@@ -107,17 +109,23 @@ async function handlePasswordLogin() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: $bg-primary;
+  background-image: linear-gradient(rgba(5, 8, 17, 0.7), rgba(5, 8, 17, 0.9)), url('/bg_greek.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .login-card {
-  width: 480px;
+  width: 460px;
   max-width: calc(100vw - 32px);
-  padding: 56px;
-  border: 1px solid $border-color;
+  padding: 48px;
+  border: 1px solid rgba(224, 212, 195, 0.15);
   border-radius: $radius-lg;
-  background: $bg-card;
+  background: rgba(12, 16, 29, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 242, 254, 0.08);
 
   @media (max-width: $breakpoint-mobile) {
     padding: 32px 24px;
@@ -125,28 +133,43 @@ async function handlePasswordLogin() {
 }
 
 .login-logo {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  
+  .logo-img {
+    border-radius: 50%;
+    border: 1px solid rgba(224, 212, 195, 0.25);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+    object-fit: cover;
+  }
 }
 
 .login-title {
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 700;
   color: $text-primary;
   margin: 0 0 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', 'Outfit', 'Inter', sans-serif;
 }
 
 .login-desc {
-  font-size: 14px;
+  font-size: 13px;
   color: $text-muted;
   margin: 0 0 12px;
   line-height: 1.6;
 }
 
 .login-default-hint {
-  margin: 0 0 28px;
+  margin: 0 0 20px;
   font-family: $font-code;
-  font-size: 13px;
+  font-size: 12px;
   color: $text-secondary;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 12px;
+  border-radius: $radius-sm;
+  border: 1px dashed rgba(224, 212, 195, 0.15);
+  display: inline-block;
 }
 
 .login-form {
@@ -164,7 +187,7 @@ async function handlePasswordLogin() {
   color: $text-primary;
   background: $bg-input;
   outline: none;
-  transition: border-color $transition-fast;
+  transition: all $transition-fast;
   box-sizing: border-box;
   font-family: $font-code;
 
@@ -173,7 +196,8 @@ async function handlePasswordLogin() {
   }
 
   &:focus {
-    border-color: $accent-primary;
+    border-color: #00f2fe;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.25);
   }
 }
 
@@ -207,15 +231,18 @@ async function handlePasswordLogin() {
   padding: 14px;
   border: none;
   border-radius: $radius-sm;
-  background: $text-primary;
-  color: var(--text-on-accent);
-  font-size: 15px;
-  font-weight: 500;
+  background: $accent-primary;
+  color: $bg-primary;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  transition: opacity $transition-fast;
+  transition: all $transition-fast;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 
-  &:hover {
-    opacity: 0.85;
+  &:hover:not(:disabled) {
+    background: $accent-hover;
+    box-shadow: 0 0 15px rgba(224, 212, 195, 0.4);
   }
 
   &:disabled {
@@ -224,3 +251,4 @@ async function handlePasswordLogin() {
   }
 }
 </style>
+

@@ -50,3 +50,9 @@ CLAUDE.md
 # Client source map artifacts
 packages/client/src/**/*.js
 .hermes/
+
+
+# Local server diagnostics (may expose local state or credentials)
+query_db.js
+test_api.js
+update_config.js

@@ -11,6 +11,11 @@ const router = createRouter({
       meta: { public: true },
     },
     {
+      path: '/hermes/dashboard',
+      name: 'hermes.dashboard',
+      component: () => import('@/views/hermes/DashboardHomeView.vue'),
+    },
+    {
       path: '/hermes/chat',
       name: 'hermes.chat',
       component: () => import('@/views/hermes/ChatView.vue'),
@@ -158,7 +163,7 @@ router.beforeEach((to, _from, next) => {
   if (to.meta.public) {
     // Already has key, skip login
     if (to.name === 'login' && hasApiKey()) {
-      next({ path: '/hermes/chat' })
+      next({ path: '/hermes/dashboard' })
       return
     }
     next()
@@ -172,7 +177,7 @@ router.beforeEach((to, _from, next) => {
   }
 
   if (to.meta.requiresSuperAdmin && !isStoredSuperAdmin()) {
-    next({ name: 'hermes.chat' })
+    next({ name: 'hermes.dashboard' })
     return
   }
 

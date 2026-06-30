@@ -6,6 +6,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hermes Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     html,
     body,
@@ -15,11 +18,11 @@
 
     body {
       margin: 0;
-      background: #f7f7f4;
+      background: #faf9f6;
     }
 
     html.dark body {
-      background: #1a1a1a;
+      background: #050811;
     }
 
     .boot-fallback {
@@ -51,8 +54,8 @@
       transform: translateX(-140%);
       mix-blend-mode: screen;
       pointer-events: none;
-      -webkit-mask: url("/logo.png") center / contain no-repeat;
-      mask: url("/logo.png") center / contain no-repeat;
+      -webkit-mask: url("/logo_greek.png") center / contain no-repeat;
+      mask: url("/logo_greek.png") center / contain no-repeat;
       animation: boot-logo-shimmer 1.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
     }
 
@@ -79,7 +82,7 @@
   <script>
     (function() {
       try {
-        const brightness = localStorage.getItem('hermes_brightness') || 'system';
+        const brightness = localStorage.getItem('hermes_brightness') || 'dark';
         const style = localStorage.getItem('hermes_style') || 'ink';
 
         // Resolve dark mode
@@ -108,7 +111,7 @@
     <div class="boot-fallback">
       <div class="boot-fallback__brand">
         <span class="boot-fallback__logo-wrap">
-          <img src="/logo.png" alt="" />
+          <img src="/logo_greek.png" alt="" />
         </span>
       </div>
     </div>

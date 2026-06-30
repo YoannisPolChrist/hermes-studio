@@ -6,106 +6,122 @@
 
 :root {
   // Backgrounds
-  --bg-primary: #fafafa;
-  --bg-secondary: #f0f0f0;
-  --bg-sidebar: #f5f5f5;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fafafa;
+  --bg-primary: #faf9f6; // Alabaster white
+  --bg-secondary: #f4f1ea; // Warm clay-chalk
+  --bg-sidebar: #f3f0e8; // Plaster warm gray/beige
+  --bg-card: #ffffff; // Pure marble white
+  --bg-card-hover: #faf9f6;
   --bg-input: #ffffff;
 
   // Borders
-  --border-color: #e0e0e0;
-  --border-light: #ebebeb;
+  --border-color: #e5e1d8; // limestone gray
+  --border-light: #eeebdf;
 
-  // Accent
-  --accent-primary: #333333;
-  --accent-hover: #1a1a1a;
-  --accent-muted: #888888;
+  // Accent Red
+  --accent-red: #b83a2c; // Muted terracotta
+
+  // Accent Blue
+  --accent-primary: #1d4270; // Aegean navy blue
+  --accent-hover: #122c4d; // Deep Mediterranean blue
+  --accent-muted: #8293a6; // Sea mist blue
 
   // Text
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --text-muted: #999999;
+  --text-primary: #2d2c2a; // Dark charcoal
+  --text-secondary: #5c5954;
+  --text-muted: #949089;
 
   // Status
   --success: #2e7d32;
-  --error: #c62828;
-  --warning: #f57f17;
+  --error: #b83a2c; // Terracotta red
+  --warning: #d9822b;
 
   // Message bubbles
-  --msg-user-bg: #f5f5f5;
-  --msg-assistant-bg: #f5f5f5;
-  --msg-system-border: #bdbdbd;
+  --msg-user-bg: #eaeef4; // Sea breeze blue
+  --msg-assistant-bg: #f4f1ea; // Parchment beige
+  --msg-system-border: #e5e1d8;
 
   // Code
-  --code-bg: #f4f4f4;
+  --code-bg: #f5f2e9;
 
   // Utility
   --text-on-accent: #ffffff;
   --text-on-overlay: #ffffff;
-  --accent-info: #4a90d9;
+  --accent-info: #1d4270;
+
+  // Glowing shadows (Jack Roberts style)
+  --glow-primary: 0 0 8px rgba(29, 66, 112, 0.15);
+  --glow-accent: 0 0 10px rgba(184, 58, 44, 0.2);
+  --glow-cyan: 0 0 8px rgba(29, 66, 112, 0.1);
 
   // RGB components (for rgba() usage)
-  --accent-primary-rgb: 51, 51, 51;
-  --accent-hover-rgb: 26, 26, 26;
-  --text-primary-rgb: 26, 26, 26;
-  --text-muted-rgb: 153, 153, 153;
+  --accent-primary-rgb: 29, 66, 112; // 1d4270
+  --accent-hover-rgb: 18, 44, 77; // 122c4d
+  --text-primary-rgb: 45, 44, 42; // 2d2c2a
+  --text-muted-rgb: 148, 144, 137;
   --success-rgb: 46, 125, 50;
-  --error-rgb: 198, 40, 40;
-  --warning-rgb: 245, 127, 23;
-  --accent-info-rgb: 74, 144, 217;
+  --error-rgb: 184, 58, 44;
+  --warning-rgb: 217, 130, 43;
+  --accent-info-rgb: 29, 66, 112;
 }
 
 .dark {
-  // Backgrounds
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #252525;
-  --bg-sidebar: #202020;
-  --bg-card: #333333;
-  --bg-card-hover: #333333;
-  --bg-input: #2a2a2a;
+  // Backgrounds — Premium Carbon Obsidian & Gold (The Palantír style)
+  --bg-primary: #070604; 
+  --bg-secondary: #0b0907; 
+  --bg-sidebar: rgba(8, 7, 5, 0.85); 
+  --bg-card: rgba(15, 12, 10, 0.65); 
+  --bg-card-hover: rgba(20, 16, 13, 0.75);
+  --bg-input: rgba(10, 8, 6, 0.85);
 
   // Borders
-  --border-color: #3a3a3a;
-  --border-light: #333333;
+  --border-color: rgba(197, 168, 128, 0.15); 
+  --border-light: rgba(197, 168, 128, 0.08);
 
-  // Accent
-  --accent-primary: #e0e0e0;
-  --accent-hover: #f5f5f5;
-  --accent-muted: #888888;
+  // Accent Red
+  --accent-red: #e55f4f;
+
+  // Accent Gold / Sand / Bronze
+  --accent-primary: #c5a880; // Gold / Bronze
+  --accent-hover: #e0d4c3;   // Light Ivory
+  --accent-muted: #8c7e6c;   // Muted bronze
 
   // Text
-  --text-primary: #f0f0f0;
-  --text-secondary: #c0c0c0;
-  --text-muted: #888888;
+  --text-primary: #e0d4c3;
+  --text-secondary: #a8967a;
+  --text-muted: #6e6250;
 
   // Status
   --success: #66bb6a;
-  --error: #ef5350;
-  --warning: #ffb74d;
+  --error: #e55f4f;
+  --warning: #f59e0b;
 
   // Message bubbles
-  --msg-user-bg: #252525;
-  --msg-assistant-bg: #252525;
-  --msg-system-border: #555555;
+  --msg-user-bg: #12100d; 
+  --msg-assistant-bg: #090807;
+  --msg-system-border: #1c1814;
 
   // Code
-  --code-bg: #1e1e1e;
+  --code-bg: #0b0907;
 
   // Utility
-  --text-on-accent: #1a1a1a;
+  --text-on-accent: #070604;
   --text-on-overlay: #ffffff;
-  --accent-info: #6ba3d6;
+  --accent-info: #8c7e6c;
+
+  // Glowing shadows (Palantír style)
+  --glow-primary: 0 0 12px rgba(197, 168, 128, 0.2);
+  --glow-accent: 0 0 15px rgba(229, 95, 49, 0.25);
+  --glow-cyan: 0 0 12px rgba(197, 168, 128, 0.25);
 
   // RGB components
-  --accent-primary-rgb: 240, 240, 240;
-  --accent-hover-rgb: 245, 245, 245;
-  --text-primary-rgb: 240, 240, 240;
-  --text-muted-rgb: 136, 136, 136;
+  --accent-primary-rgb: 197, 168, 128;
+  --accent-hover-rgb: 224, 212, 195;
+  --text-primary-rgb: 224, 212, 195;
+  --text-muted-rgb: 110, 98, 80;
   --success-rgb: 102, 187, 106;
-  --error-rgb: 239, 83, 80;
-  --warning-rgb: 255, 183, 77;
-  --accent-info-rgb: 107, 163, 214;
+  --error-rgb: 229, 95, 79;
+  --warning-rgb: 245, 158, 11;
+  --accent-info-rgb: 140, 126, 108;
 }
 
 .comic {
@@ -168,7 +184,8 @@ $msg-system-border: var(--msg-system-border);
 $code-bg: var(--code-bg);
 
 // Typography
-$font-ui: var(--font-ui, 'Inter', system-ui, -apple-system, sans-serif);
+$font-ui: var(--font-ui, 'Outfit', 'Inter', system-ui, -apple-system, sans-serif);
+$font-serif: 'Cinzel', 'Times New Roman', Georgia, serif;
 $font-code: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
 // Layout

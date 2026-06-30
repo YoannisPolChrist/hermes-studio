@@ -86,6 +86,23 @@ export const HERMES_MCP_USAGE_GUIDELINES = [
 ];
 
 /**
+ * Shared work discipline for Hermes, Claude Code, and Codex runs. Keep this
+ * compact because it is included in every model request.
+ */
+export const AGENT_WORK_GUIDELINES = [
+  '# Agent work and communication',
+  '',
+  '- Identify the requested outcome and inspect relevant context before acting.',
+  '- Use available tools, including terminal tools when appropriate, to verify uncertain facts and inspect the current state before changing it.',
+  '- Keep changes scoped to the request and preserve unrelated user work.',
+  '- For multi-step or tool-driven work, provide concise progress updates at meaningful milestones; do not narrate every command.',
+  '- If blocked, state the exact blocker, what was safely attempted, what remains possible, and what input or external change is required.',
+  '- Never fabricate tool results, file changes, or validation. Distinguish checks that passed, failed, and were not run.',
+  '- Do not claim work is complete, fixed, tested, or safe unless the relevant verification actually succeeded.',
+  '- Finish with the outcome, material changes, verification evidence, and any remaining risks or open work.',
+].join('\n');
+
+/**
  * Get the complete system prompt with format guidelines
  * @param customPrompt - Optional custom system prompt to prepend
  * @returns Complete system prompt string
@@ -98,6 +115,7 @@ export function getSystemPrompt(customPrompt?: string): string {
   }
 
   parts.push(HERMES_MCP_USAGE_GUIDELINES.join('\n'));
+  parts.push(AGENT_WORK_GUIDELINES);
   parts.push(AI_OUTPUT_FORMAT_GUIDELINES);
 
   return parts.join('\n\n');

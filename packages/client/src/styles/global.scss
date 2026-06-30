@@ -265,3 +265,203 @@ a {
     font-size: 16px !important;
   }
 }
+
+// ─── Cyber-Hellenic Accents (Jack Roberts & Greek Style) ───
+
+.greek-meander-line {
+  height: 8px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' width='40' height='10'%3E%3Cpath d='M0 5h10V9H5V7h3V8H2V2h36v6h-3V3h-5v5h3V4h1v3h2V1H0z' fill='%23b83a2c'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 24px 6px;
+  opacity: 0.65;
+  
+  &.accent-blue {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' width='40' height='10'%3E%3Cpath d='M0 5h10V9H5V7h3V8H2V2h36v6h-3V3h-5v5h3V4h1v3h2V1H0z' fill='%231d4270'/%3E%3C/svg%3E");
+  }
+  
+  .dark & {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' width='40' height='10'%3E%3Cpath d='M0 5h10V9H5V7h3V8H2V2h36v6h-3V3h-5v5h3V4h1v3h2V1H0z' fill='%23ebdcb9'/%3E%3C/svg%3E");
+    opacity: 0.45;
+  }
+}
+
+.glow-text {
+  text-shadow: var(--glow-primary);
+  &.glow-cyan {
+    text-shadow: var(--glow-cyan);
+  }
+  &.glow-accent {
+    text-shadow: var(--glow-accent);
+  }
+}
+
+.glow-box {
+  box-shadow: var(--glow-primary);
+  &.glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+  &.glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+}
+
+// Overhaul active elements inside dark mode for premium glassmorphism & glows
+.dark body {
+  // Global gold spotlight + fine gold starfield background
+  background-color: #070604 !important;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.12) 0%, transparent 70%),
+    radial-gradient(circle at 80% 80%, rgba(197, 168, 128, 0.04) 0%, transparent 50%),
+    radial-gradient(rgba(197, 168, 128, 0.08) 1.2px, transparent 0),
+    radial-gradient(rgba(197, 168, 128, 0.05) 1.8px, transparent 0) !important;
+  background-size: 100% 100%, 100% 100%, 32px 32px, 80px 80px !important;
+  background-position: center, center, 0 0, 40px 40px !important;
+  background-attachment: fixed !important;
+}
+
+.dark {
+  // Apply Serif to titles
+  h1, h2, h3, h4, .header-title, .sidebar-title, .n-card-header__main {
+    font-family: $font-serif !important;
+  }
+
+  // Glassmorphic cards
+  .n-card {
+    background-color: rgba(15, 12, 10, 0.65) !important;
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(197, 168, 128, 0.12) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(197, 168, 128, 0.3) !important;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 15px rgba(197, 168, 128, 0.08);
+      transform: translateY(-1px);
+    }
+  }
+
+  // Glassmorphic inputs
+  .n-input {
+    background-color: rgba(10, 8, 6, 0.85) !important;
+    border: 1px solid rgba(197, 168, 128, 0.12) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    
+    &.n-input--focus, &:hover {
+      border-color: #c5a880 !important;
+      box-shadow: 0 0 10px rgba(197, 168, 128, 0.2) !important;
+    }
+  }
+
+  // Glassmorphic sidebar
+  .sidebar {
+    background-color: rgba(8, 7, 5, 0.85) !important;
+    backdrop-filter: blur(24px) saturate(100%);
+    -webkit-backdrop-filter: blur(24px) saturate(100%);
+    border-right: 1px solid rgba(197, 168, 128, 0.1);
+  }
+
+  // Active navigation sidebar tab glow
+  .nav-item.active {
+    background-color: rgba(197, 168, 128, 0.08) !important;
+    color: #ffffff !important;
+    border-left: 2px solid #c5a880 !important;
+    box-shadow: inset 4px 0 15px rgba(197, 168, 128, 0.02), 0 0 10px rgba(197, 168, 128, 0.03);
+    
+    svg {
+      color: #c5a880 !important;
+      filter: drop-shadow(0 0 4px rgba(197, 168, 128, 0.4));
+    }
+  }
+
+  // Premium button gradient and glow (Gold/Bronze)
+  .n-button--primary-type {
+    background-image: linear-gradient(135deg, #c5a880 0%, #8c7e6c 100%) !important;
+    color: #070604 !important;
+    border: none !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(197, 168, 128, 0.15);
+    transition: all 0.25s ease !important;
+    
+    &:hover {
+      background-image: linear-gradient(135deg, #e0d4c3 0%, #a8967a 100%) !important;
+      box-shadow: 0 6px 20px rgba(197, 168, 128, 0.3) !important;
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  // Page Header glassmorphism
+  .page-header {
+    background-color: rgba(7, 6, 4, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(197, 168, 128, 0.1) !important;
+  }
+
+  // Make core chat panes transparent to show grid background
+  .chat-view,
+  .chat-panel,
+  .message-list,
+  .message-list-container,
+  .message-item,
+  .session-list-container {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  // Chat message bubbles
+  .message.user {
+    .message-bubble {
+      background-color: rgba(25, 20, 16, 0.75) !important;
+      border: 1px solid rgba(197, 168, 128, 0.2) !important;
+      border-radius: 12px 12px 0 12px !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 12px rgba(197, 168, 128, 0.05);
+    }
+  }
+
+  .message.assistant {
+    .message-bubble {
+      background-color: rgba(15, 12, 10, 0.65) !important;
+      border: 1px solid rgba(197, 168, 128, 0.08) !important;
+      border-radius: 12px 12px 12px 0 !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  .message-bubble.system {
+    background-color: rgba(217, 130, 43, 0.05) !important;
+    border: 1px solid rgba(217, 130, 43, 0.15) !important;
+    border-left: 3px solid #ffb74d !important;
+  }
+
+  .message-bubble.command {
+    background-color: rgba(15, 12, 10, 0.8) !important;
+    border: 1px solid rgba(197, 168, 128, 0.1) !important;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+
+  // Chat command input bar glassmorphism
+  .input-wrapper {
+    background-color: rgba(10, 8, 6, 0.8) !important;
+    border: 1px solid rgba(197, 168, 128, 0.12) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(197, 168, 128, 0.05) !important;
+    border-radius: 12px !important;
+    
+    &:focus-within, &.focus {
+      border-color: #c5a880 !important;
+      box-shadow: 0 0 15px rgba(197, 168, 128, 0.25) !important;
+    }
+  }
+}
+

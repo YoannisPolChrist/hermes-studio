@@ -31,6 +31,7 @@ describe('agent runner endpoint resolver', () => {
     )
     expect(chatCompletionsUrl('https://api.z.ai/api/paas/v4')).toBe('https://api.z.ai/api/paas/v4/chat/completions')
     expect(responsesUrl('https://api.apikey.fun/v1/')).toBe('https://api.apikey.fun/v1/responses')
+    expect(responsesUrl('https://chatgpt.com/backend-api/codex')).toBe('https://chatgpt.com/backend-api/codex/responses')
   })
 
   it('does not duplicate existing endpoint paths', () => {

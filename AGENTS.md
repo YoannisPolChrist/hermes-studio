@@ -11,6 +11,7 @@ and keep this file small enough to fit into every task context.
 - `docs/harness/validation.md` - which checks to run for each change type.
 - `docs/harness/worktree-runbook.md` - isolated local dev and test setup.
 - `docs/harness/pr-review.md` - self-review checklist before pushing.
+- `docs/harness/agent-communication.md` - agent work, status, and handoff protocol.
 
 ## Common Commands
 

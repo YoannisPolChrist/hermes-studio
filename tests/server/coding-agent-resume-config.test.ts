@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -8,6 +8,7 @@ const updateSessionMock = vi.fn()
 const readConfigYamlForProfileMock = vi.fn()
 const safeReadFileMock = vi.fn()
 const startRunMock = vi.fn()
+const getModelContextLengthMock = vi.fn()
 
 vi.doMock('../../packages/server/src/db/hermes/session-store', () => ({
   getSession: getSessionMock,
@@ -32,6 +33,10 @@ vi.doMock('../../packages/server/src/services/agent-runner/coding-agent-run-mana
   },
 }))
 
+vi.doMock('../../packages/server/src/services/hermes/model-context', () => ({
+  getModelContextLength: getModelContextLengthMock,
+}))
+
 const homes: string[] = []
 
 function makeHome() {
@@ -49,6 +54,8 @@ describe('coding agent resumed session config', () => {
     readConfigYamlForProfileMock.mockReset()
     safeReadFileMock.mockReset()
     startRunMock.mockReset()
+    getModelContextLengthMock.mockReset()
+    getModelContextLengthMock.mockReturnValue(256_000)
     startRunMock.mockReturnValue({ runId: 'agent-session-1', pid: 0 })
   })
 
@@ -223,6 +230,52 @@ describe('coding agent resumed session config', () => {
       apiMode: 'codex_responses',
     })).rejects.toThrow('does not support OAuth/subscription providers')
     expect(startRunMock).not.toHaveBeenCalled()
+  })
+
+  it('runs scoped Codex through stored Hermes openai-codex OAuth instead of global Codex CLI auth', async () => {
+    const home = makeHome()
+    const profileDir = '/tmp/hermes-profile/default'
+    rmSync(profileDir, { recursive: true, force: true })
+    mkdirSync(profileDir, { recursive: true })
+    writeFileSync(join(profileDir, 'auth.json'), JSON.stringify({
+      version: 1,
+      providers: {
+        'openai-codex': {
+          tokens: { access_token: 'codex-oauth-access-token' },
+          auth_mode: 'chatgpt',
+        },
+      },
+      credential_pool: {
+        'openai-codex': [{ access_token: 'pool-token' }],
+      },
+    }, null, 2))
+    getSessionMock.mockReturnValue({
+      id: 'session-1',
+      profile: 'default',
+      source: 'coding_agent',
+      agent: 'codex',
+      agent_session_id: 'agent-session-1',
+      provider: 'openai-codex',
+      model: 'gpt-5.5',
+    })
+    readConfigYamlForProfileMock.mockResolvedValue({})
+    safeReadFileMock.mockResolvedValue('')
+
+    const { startCodingAgentRun } = await import('../../packages/server/src/services/coding-agents')
+    const result = await startCodingAgentRun('codex', { sessionId: 'session-1' })
+
+    expect(result.mode).toBe('scoped')
+    expect(result.provider).toBe('openai-codex')
+    expect(startRunMock).toHaveBeenCalledWith(expect.objectContaining({
+      provider: 'openai-codex',
+      model: 'gpt-5.5',
+      env: { CODEX_HOME: join(home, 'coding-agent', 'model', 'default', 'openai-codex', 'codex') },
+    }))
+    const configToml = readFileSync(join(home, 'coding-agent', 'model', 'default', 'openai-codex', 'codex', 'config.toml'), 'utf-8')
+    expect(configToml).toContain('base_url = "http://127.0.0.1:8648/api/codex-proxy/')
+    expect(configToml).toContain('wire_api = "responses"')
+    expect(configToml).toContain('experimental_bearer_token = "hwui_')
+    expect(configToml).not.toContain('codex-oauth-access-token')
   })
 
   it('fails clearly instead of launching Claude without scoped credentials', async () => {

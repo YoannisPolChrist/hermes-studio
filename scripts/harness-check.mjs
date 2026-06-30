@@ -106,6 +106,7 @@ for (const file of [
   'docs/harness/validation.md',
   'docs/harness/worktree-runbook.md',
   'docs/harness/pr-review.md',
+  'docs/harness/agent-communication.md',
   'docs/chat-chain-changes/README.md',
 ]) {
   requireFile(file)
@@ -153,6 +154,7 @@ for (const requiredLink of [
   'docs/harness/validation.md',
   'docs/harness/worktree-runbook.md',
   'docs/harness/pr-review.md',
+  'docs/harness/agent-communication.md',
 ]) {
   if (!agents.includes(requiredLink)) {
     fail(`AGENTS.md must link to ${requiredLink}`)

@@ -44,6 +44,11 @@ interface CommandExecution {
 
 export type CodingAgentId = 'claude-code' | 'codex'
 
+interface StoredAuthJson {
+  providers?: Record<string, any>
+  credential_pool?: Record<string, any[]>
+}
+
 export interface CodingAgentDefinition {
   id: CodingAgentId
   name: string
@@ -422,6 +427,9 @@ function parseEnvValue(envContent: string, key: string): string {
 function inferLaunchApiMode(provider: string, baseUrl: string, fallback: ApiMode = 'chat_completions'): ApiMode {
   const providerKey = String(provider || '').toLowerCase()
   const normalizedBaseUrl = String(baseUrl || '').toLowerCase()
+  if (providerKey === 'openai-codex' || normalizedBaseUrl.includes('chatgpt.com/backend-api/codex')) {
+    return 'codex_responses'
+  }
   if (
     providerKey.includes('claude') ||
     providerKey === 'anthropic' ||
@@ -444,7 +452,27 @@ function inferLaunchApiMode(provider: string, baseUrl: string, fallback: ApiMode
 
 function isScopedCodingAgentAuthProvider(provider: string, apiKey = ''): boolean {
   const providerKey = String(provider || '').trim().toLowerCase()
+  if (providerKey === 'openai-codex' && String(apiKey || '').trim()) return false
   return CODING_AGENT_SCOPED_AUTH_PROVIDERS.has(providerKey)
+}
+
+async function readStoredProviderAccessToken(profile: string, provider: string): Promise<string> {
+  const providerKey = String(provider || '').trim()
+  if (!providerKey) return ''
+  try {
+    const raw = await readFile(join(getProfileDir(profile), 'auth.json'), 'utf-8')
+    const auth = JSON.parse(raw) as StoredAuthJson
+    const providerEntry = auth.providers?.[providerKey]
+    const providerTokens = providerEntry?.tokens
+    const providerToken = String(providerTokens?.access_token || providerEntry?.access_token || '').trim()
+    if (providerToken) return providerToken
+    const pool = auth.credential_pool?.[providerKey]
+    if (Array.isArray(pool)) {
+      const poolEntry = pool.find(entry => String(entry?.access_token || '').trim())
+      return String(poolEntry?.access_token || '').trim()
+    }
+  } catch {}
+  return ''
 }
 
 function assertScopedCodingAgentProviderAllowed(mode: CodingAgentLaunchResult['mode'], provider: string, apiKey = ''): void {
@@ -509,6 +537,9 @@ async function resolveStoredProviderLaunchInput(
   }
   if (!apiKey && envMapping?.api_key_env) {
     apiKey = parseEnvValue(envContent, envMapping.api_key_env)
+  }
+  if (!apiKey && canonicalProviderKey === 'openai-codex') {
+    apiKey = await readStoredProviderAccessToken(profile, canonicalProviderKey)
   }
   if (!apiMode) {
     apiMode = normalizeLaunchApiMode(
@@ -1654,12 +1685,13 @@ export async function startCodingAgentRun(
   const resolvedInput = await resolveStoredProviderLaunchInput(input, existingSession)
   const requestedMode = resolvedInput.mode === 'global' ? 'global' : 'scoped'
   const requestedProvider = String(resolvedInput.provider || '').trim().toLowerCase()
-  if (requestedMode !== 'global' && CODING_AGENT_SCOPED_AUTH_PROVIDERS.has(requestedProvider)) {
+  const requestedApiKey = String(resolvedInput.apiKey || '').trim()
+  if (requestedMode !== 'global' && isScopedCodingAgentAuthProvider(requestedProvider, requestedApiKey)) {
     const err = new Error('Coding agent scoped mode does not support OAuth/subscription providers. Use global mode or select an API-key provider.')
     ;(err as any).status = 400
     throw err
   }
-  if (requestedMode !== 'global' && (!String(resolvedInput.baseUrl || '').trim() || !String(resolvedInput.apiKey || '').trim())) {
+  if (requestedMode !== 'global' && (!String(resolvedInput.baseUrl || '').trim() || !requestedApiKey)) {
     const err = new Error('Coding agent provider credentials are missing. Re-select the provider/model or update the provider API key before continuing this session.')
     ;(err as any).status = 400
     throw err
